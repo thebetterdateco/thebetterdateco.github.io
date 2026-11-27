@@ -17,7 +17,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteUrl = "https://trybetterdate.com";
+const siteUrl = "https://thebetterdate.co";
 
 const title = "The Better Date Co | Curated Date Experiences for Couples";
 const description =
