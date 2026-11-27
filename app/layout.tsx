@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { siteUrl } from "@/lib/site";
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
@@ -17,8 +18,6 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteUrl = "https://thebetterdate.co";
-
 const title = "The Better Date Co | Curated Date Experiences for Couples";
 const description =
   "Thoughtfully designed date experiences for couples who want to connect, have fun and create meaningful memories—without planning the evening themselves.";
@@ -27,6 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
+  alternates: { canonical: "/" },
   openGraph: {
     title,
     description,
