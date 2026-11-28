@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { navLinks } from "@/lib/content";
+import { headerCta, headerNavLinks } from "@/lib/content";
 import { Button } from "@/components/Button";
 
 export function MobileNav() {
@@ -27,7 +27,7 @@ export function MobileNav() {
   }, [isOpen]);
 
   return (
-    <div className="dt:hidden">
+    <div className="min-[880px]:hidden">
       <button
         ref={toggleRef}
         type="button"
@@ -44,10 +44,14 @@ export function MobileNav() {
         id="mobile-menu"
         aria-label="Mobile"
         hidden={!isOpen}
+        // Close after any link in the menu is chosen (nav items and the CTA button).
+        onClick={(event) => {
+          if ((event.target as HTMLElement).closest("a")) setIsOpen(false);
+        }}
         className="absolute inset-x-0 top-full border-b border-divider bg-paper px-5 pb-6 pt-2 shadow-soft"
       >
         <ul className="flex flex-col gap-1">
-          {navLinks.map((link, index) => (
+          {headerNavLinks.map((link, index) => (
             <li key={link.href}>
               <a
                 ref={index === 0 ? firstLinkRef : undefined}
@@ -61,12 +65,12 @@ export function MobileNav() {
           ))}
         </ul>
         <Button
-          href="#mood-selection"
+          href={headerCta.href}
           variant="primary"
-          analyticsId="nav_choose_date_mobile"
+          analyticsId="nav_join_early_access_mobile"
           className="mt-4 w-full"
         >
-          Choose a date
+          {headerCta.label}
         </Button>
       </nav>
     </div>

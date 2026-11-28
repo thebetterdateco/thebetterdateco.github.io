@@ -24,14 +24,19 @@ export type Icon = ComponentType<{ className?: string; strokeWidth?: number | st
 export interface NavLink {
   label: string;
   href: string;
+  /** Kept in the data but not shown on the site (e.g. policies paused until the commercial offering is set). */
+  hidden?: boolean;
 }
 
-export const navLinks: NavLink[] = [
-  { label: "Browse dates", href: "#mood-selection" },
-  { label: "How it works", href: "#how-it-works" },
-  // TODO: point at a real FAQ page once it's built (see project memory).
-  { label: "FAQ", href: "/faq" },
+// Header, mobile menu and footer navigation. Hrefs start with "/" so they
+// also work from pages other than the homepage.
+export const headerNavLinks: NavLink[] = [
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Our experiences", href: "/#featured-experiences" },
+  { label: "FAQ", href: "/#faq" },
 ];
+
+export const headerCta: NavLink = { label: "Join early access", href: "/#early-access" };
 
 export interface HowItWorksStep {
   number: string;
@@ -43,20 +48,23 @@ export interface HowItWorksStep {
 export const howItWorksSteps: HowItWorksStep[] = [
   {
     number: "1",
-    title: "Choose your experience",
-    description: "Pick the mood that suits you and select one of our thoughtfully designed dates.",
-    icon: Calendar,
-  },
-  {
-    number: "2",
-    title: "Receive your date package",
-    description: "We send everything you need to your home, including instructions and sealed moments to open.",
+    title: "A date arrives",
+    description:
+      "Your thoughtfully designed date experience is delivered to your door, ready to be discovered when the moment is right.",
     icon: Package,
   },
   {
+    number: "2",
+    title: "Make time for each other",
+    description:
+      "Set aside a moment just for the two of you. We'll let you know how much time to allow and if there's anything to prepare.",
+    icon: Calendar,
+  },
+  {
     number: "3",
-    title: "Follow the experience",
-    description: "Open each envelope when instructed and let the evening unfold. Less planning, more connection.",
+    title: "Unfold the experience",
+    description:
+      "Open each stage in turn, discovering guided activities, conversations and unexpected moments together.",
     icon: Heart,
   },
 ];
@@ -104,6 +112,32 @@ export const moods: Mood[] = [
     href: "/dates/meaningful",
     icon: VennIcon,
     analyticsId: "mood_meaningful",
+  },
+];
+
+// Informational cards shown in the former mood-selection section. The `moods`
+// data above is kept for the catalogue/filtering work still to be reviewed.
+export interface ExperienceQuality {
+  title: string;
+  description: string;
+  icon: Icon;
+}
+
+export const experienceQualities: ExperienceQuality[] = [
+  {
+    title: "Play",
+    description: "Break away from your everyday routine, share a laugh and try something different together.",
+    icon: SquiggleIcon,
+  },
+  {
+    title: "Discover",
+    description: "Explore new perspectives and discover things you might not know about each other.",
+    icon: VennIcon,
+  },
+  {
+    title: "Connect",
+    description: "Share meaningful moments and conversations that help you feel closer to each other.",
+    icon: Heart,
   },
 ];
 
@@ -172,6 +206,45 @@ export const experiences: Experience[] = [
   },
 ];
 
+// Teaser previews of experiences in development, shown in the featured
+// experiences section. The commercial `experiences` data above is kept for
+// possible future reuse. Durations are provisional preview values.
+export interface ExperienceTeaser {
+  title: string;
+  description: string;
+  duration: string;
+  moodLabel: string;
+  status: string;
+  imageVariant: ExperienceImageVariant;
+}
+
+export const experienceTeasers: ExperienceTeaser[] = [
+  {
+    title: "A little less serious.",
+    description: "An invitation to let go, get creative and find joy in the wonderfully unexpected.",
+    duration: "~2 hours",
+    moodLabel: "Playful",
+    status: "In the making",
+    imageVariant: "landscape",
+  },
+  {
+    title: "Through your eyes.",
+    description: "A chance to see the familiar differently and discover something new about each other.",
+    duration: "~2 hours",
+    moodLabel: "Romantic",
+    status: "In the making",
+    imageVariant: "candlelight",
+  },
+  {
+    title: "Just the two of us.",
+    description: "A moment to leave the noise of everyday life behind and rediscover what makes you, you.",
+    duration: "~2 hours",
+    moodLabel: "Reflective",
+    status: "In the making",
+    imageVariant: "interior",
+  },
+];
+
 export interface PackageItem {
   title: string;
   description: string;
@@ -212,11 +285,11 @@ export const packageItems: PackageItem[] = [
 ];
 
 export const packageChecklist: string[] = [
-  "Preparation card and itinerary",
-  "Venue and booking guidance",
-  "Three sealed moments to open during your date",
-  "Conversation prompts and activities",
-  "Post-date reflection card",
+  "Before-the-date guide",
+  "An introduction to your experience",
+  "Sealed stages to discover together",
+  "Guided activities and conversation prompts",
+  "Supporting materials, where needed",
 ];
 
 export interface PricingRow {
@@ -253,6 +326,42 @@ export interface FaqItem {
   answer: string;
 }
 
+// FAQs shown in the homepage FAQ section.
+export const homepageFaqs: FaqItem[] = [
+  {
+    question: "What is The Better Date Co?",
+    answer:
+      "We create thoughtfully designed date experiences that bring together guided activities, meaningful conversations and shared discoveries, helping couples make the most of their time together.",
+  },
+  {
+    question: "Where do the dates take place?",
+    answer:
+      "Our first experiences are designed to be enjoyed at home, so you can spend meaningful time together without needing to go anywhere.",
+  },
+  {
+    question: "Do we need to prepare anything?",
+    answer:
+      "It depends on the experience. Your before-the-date guide will let you know how much time to allow and whether any simple preparation or everyday household items are needed.",
+  },
+  {
+    question: "Will we know what happens during the date in advance?",
+    answer:
+      "You'll receive the information you need to get ready, but the activities and surprises are designed to be discovered together as the experience unfolds.",
+  },
+  {
+    question: "Can we buy a date experience now?",
+    answer:
+      "Not just yet. We're currently developing and testing our experiences. Join our early access list to be among the first to discover what's coming.",
+  },
+  {
+    question: "What happens when I join the early access list?",
+    answer:
+      "You'll receive launch news and early access opportunities by email. Joining is free, there's no commitment, and you can unsubscribe at any time.",
+  },
+];
+
+// RETIRED: the original purchasing FAQs (prices, venues, Edinburgh). Not
+// rendered anywhere; kept for reference until the commercial offering is set.
 export const faqItems: FaqItem[] = [
   {
     question: "What am I paying for?",
@@ -305,8 +414,9 @@ export const withoutPoints: string[] = [
 export const withPoints: string[] = ["Choose a mood", "Open the package", "Follow the evening"];
 
 export const policyLinks: NavLink[] = [
-  { label: "Delivery & Returns", href: "/delivery-and-refunds" },
-  { label: "Terms & Conditions", href: "/terms" },
+  // Hidden for now; restore when the commercial offering is established.
+  { label: "Delivery & Returns", href: "/delivery-and-refunds", hidden: true },
+  { label: "Terms & Conditions", href: "/terms", hidden: true },
   { label: "Privacy Policy", href: "/privacy" },
 ];
 

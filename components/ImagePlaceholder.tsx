@@ -20,9 +20,11 @@ export function ImagePlaceholder({ label, variant, className = "" }: ImagePlaceh
   const { gradient, icon: Icon } = variantStyles[variant];
 
   return (
+    // Decorative gradient stand-in, so hidden from screen readers. When a real
+    // photo replaces it, give that <Image> descriptive alt text based on `label`.
     <div
-      role="img"
-      aria-label={`${label} — photography placeholder`}
+      aria-hidden="true"
+      data-label={label}
       className={`relative aspect-[4/3] w-full shrink-0 bg-gradient-to-br ${gradient} ${className}`}
     >
       <div className="absolute inset-0 flex items-center justify-center bg-black/10">

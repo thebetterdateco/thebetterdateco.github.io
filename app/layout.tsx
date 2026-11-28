@@ -3,7 +3,7 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { siteUrl } from "@/lib/site";
+import { seo, shareImage, siteName, siteUrl, social } from "@/lib/site";
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
@@ -18,30 +18,30 @@ const inter = Inter({
   display: "swap",
 });
 
-const title = "The Better Date Co | Curated Date Experiences for Couples";
-const description =
-  "Thoughtfully designed date experiences for couples who want to connect, have fun and create meaningful memories—without planning the evening themselves.";
+// Social image is configured in lib/site.ts; omitted until the final one exists.
+const shareImages = shareImage
+  ? [{ url: shareImage.path, width: shareImage.width, height: shareImage.height, alt: shareImage.alt }]
+  : undefined;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title,
-  description,
-  alternates: { canonical: "/" },
+  title: seo.title,
+  description: seo.description,
+  alternates: { canonical: `${siteUrl}/` },
   openGraph: {
-    title,
-    description,
-    url: siteUrl,
-    siteName: "The Better Date Co",
-    // TODO: replace with a final photographed Open Graph image (1200x630 raster).
-    images: [{ url: "/og-placeholder.svg", width: 1200, height: 630, alt: "The Better Date Co" }],
+    title: social.title,
+    description: social.description,
+    url: `${siteUrl}/`,
+    siteName,
+    images: shareImages,
     locale: "en_GB",
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/og-placeholder.svg"],
+    card: shareImage ? "summary_large_image" : "summary",
+    title: social.title,
+    description: social.description,
+    images: shareImages?.map((image) => image.url),
   },
 };
 

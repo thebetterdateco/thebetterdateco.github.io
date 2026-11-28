@@ -28,6 +28,10 @@ const variantStyles: Record<ButtonVariant, string> = {
   link: "text-accent hover:text-accent-dark",
 };
 
+// Exact primary CTA styling, for <button> elements (e.g. form submit) that
+// can't use the link-based Button component below.
+export const primaryButtonClassName = `${baseStyles} ${sizeStyles.default} ${variantStyles.primary}`;
+
 export function Button({
   href,
   children,

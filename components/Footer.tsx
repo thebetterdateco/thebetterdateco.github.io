@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navLinks, policyLinks, socialLinks } from "@/lib/content";
+import { headerNavLinks, policyLinks, socialLinks } from "@/lib/content";
 import { Logo } from "@/components/Logo";
 
 export function Footer() {
@@ -15,14 +15,14 @@ export function Footer() {
 
           <nav aria-label="Footer" className="order-3 dt:order-none">
             <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
-              {navLinks.map((link) => (
+              {headerNavLinks.map((link) => (
                 <li key={link.href}>
                   {link.href.startsWith("#") ? (
-                    <a href={link.href} className="text-nav text-ink-soft transition-colors hover:text-ink">
+                    <a href={link.href} className="whitespace-nowrap text-nav text-ink-soft transition-colors hover:text-ink">
                       {link.label}
                     </a>
                   ) : (
-                    <Link href={link.href} className="text-nav text-ink-soft transition-colors hover:text-ink">
+                    <Link href={link.href} className="whitespace-nowrap text-nav text-ink-soft transition-colors hover:text-ink">
                       {link.label}
                     </Link>
                   )}
@@ -48,7 +48,7 @@ export function Footer() {
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-divider pt-6 text-small text-ink-muted dt:flex-row">
           <p>© {year} The Better Date Co. All rights reserved.</p>
           <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {policyLinks.map((link) => (
+            {policyLinks.filter((link) => !link.hidden).map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="transition-colors hover:text-ink">
                   {link.label}
