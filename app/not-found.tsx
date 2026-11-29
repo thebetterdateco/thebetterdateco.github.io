@@ -18,7 +18,7 @@ export default function NotFound() {
     <section aria-labelledby="not-found-heading">
       <div className="mx-auto max-w-content px-5 py-[96px] text-center sm:px-8 dt:px-12 dt:py-[140px]">
         <LogoMark className="mx-auto h-9 w-9" />
-        <p className="mt-6 text-small font-semibold tracking-[0.12em] text-accent">404</p>
+        <p className="mt-6 text-small font-semibold tracking-[0.12em] text-accent-strong">404</p>
         <h1 id="not-found-heading" className="mx-auto mt-3 max-w-2xl font-display text-heading-mobile text-ink dt:text-heading">
           Looks like we&apos;ve missed each other.
         </h1>

@@ -37,4 +37,10 @@ export const social = {
  *   { path: "/og-image.png", width: 1200, height: 630, alt: "Short description of the image" }
  * Use an accurate, current brand/product image — not the outdated product photos.
  */
-export const shareImage: { path: string; width: number; height: number; alt: string } | null = null;
+// Temporary (29 Nov 2026): the illustrative hero image, extended to 1200×630.
+export const shareImage: { path: string; width: number; height: number; alt: string } | null = {
+  path: "/og-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Illustrative presentation of a The Better Date Co date experience: an open envelope with a guide, stage envelopes and talk cards, a 'Let's do something better tonight' card and three sealed envelopes",
+};

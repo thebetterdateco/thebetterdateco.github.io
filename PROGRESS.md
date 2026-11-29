@@ -5,7 +5,15 @@
 - **Branch:** `pre-launch-website` (backed up on GitHub). `main` is untouched.
 - **Live site:** unchanged. thebetterdate.co still shows the previous commercial homepage until this branch is merged into `main`, because a push to `main` deploys automatically.
 - **Approach:** changes are made one section at a time, preserving the existing design, with each step approved before moving on.
-- **Next:** product imagery.
+- **Next:** publication. Set GitHub Pages Source = GitHub Actions, merge `pre-launch-website` into `main`, then run the publication-day checks in `PUBLICATION-CHECKLIST.md`.
+
+## Completed 29 Nov 2026 (publication preparation)
+
+- **Hero image:** the illustrative product image (WebP, ~200 KB) with a small "Illustrative product imagery" caption; old photo archived.
+- **Temporarily hidden** (code kept, flags in `lib/content.ts`): the experience teasers section and its "Our experiences" links; the outdated contents photo (the "Everything thoughtfully prepared." copy is now centred); the placeholder Instagram icon.
+- **Social sharing image:** temporary `public/og-image.jpg` from the hero image.
+- **Contrast:** primary buttons and the "404" label use a deeper coral (`accent-strong`) to meet WCAG AA.
+- **Checks:** build, lint and types pass; no broken links or images, console errors or horizontal overflow; navigation, Privacy Policy links and the signup form verified on desktop and mobile.
 
 ## Completed 29 Nov 2026
 
@@ -55,23 +63,13 @@
 
 ## Outstanding
 
-See [PUBLICATION-CHECKLIST.md](PUBLICATION-CHECKLIST.md) for the full list. The main blockers are:
+See [PUBLICATION-CHECKLIST.md](PUBLICATION-CHECKLIST.md):
 
-- new hero and contents product photos
-- final teaser content and imagery
-- social sharing image
-- the real Instagram link
-
-**Before going live:**
-
-- Clean up the test subscriber.
-- Make a signup on the live site.
-- Check the unsubscribe link in the first real email.
-- Confirm in GitHub → Settings → Pages that **Source = GitHub Actions**. Both our deploy workflow and GitHub's built-in "pages build and deployment" currently run on each push to `main`.
-
-The checklist also lists the open data protection notes.
+- **Blocking:** set GitHub Pages Source = GitHub Actions before merging.
+- **Publication day:** live verification, a live signup check, and the test subscriber decision.
+- **Post-launch:** contents imagery and layout, experience teasers (content, images, restore), dedicated sharing image, favicon, Instagram, CTA headline wrapping, image optimisation, welcome email, email tracking review, unsubscribe verification, subscriber quality, data protection and retention review, registered office update, Search Console, and future GA4 with consent.
 
 ## Resume here
 
-1. Check out `pre-launch-website`.
-2. Product imagery: replace `public/images/hero-package.png` and `public/images/package-flat-lay.png` with current product photos, optimised for the web (~200–300 KB each), without changing the layout.
+1. Check out `pre-launch-website` (or `main` once merged).
+2. Work through the post-launch list in `PUBLICATION-CHECKLIST.md`, one change at a time.

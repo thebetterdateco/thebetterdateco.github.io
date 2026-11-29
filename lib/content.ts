@@ -30,11 +30,27 @@ export interface NavLink {
 
 // Header, mobile menu and footer navigation. Hrefs start with "/" so they
 // also work from pages other than the homepage.
-export const headerNavLinks: NavLink[] = [
+/**
+ * Temporarily hidden for the pre-launch publication (29 Nov 2026). The code
+ * and content stay in place: set these to true to restore them.
+ * - showExperienceTeasers: the "Good things are in the making." section and
+ *   its "Our experiences" navigation links.
+ * - showContentsImage: the product contents photo in "Everything thoughtfully
+ *   prepared.". The outdated photo was moved to archive/; add an accurate
+ *   image at public/images/package-flat-lay.png (or update the path in
+ *   app/page.tsx) before setting this to true.
+ */
+export const showExperienceTeasers = false;
+export const showContentsImage = false;
+
+const allHeaderNavLinks: NavLink[] = [
   { label: "How it works", href: "/#how-it-works" },
-  { label: "Our experiences", href: "/#featured-experiences" },
+  { label: "Our experiences", href: "/#featured-experiences", hidden: !showExperienceTeasers },
   { label: "FAQ", href: "/#faq" },
 ];
+
+// Header, mobile menu and footer navigation (hidden links left out).
+export const headerNavLinks: NavLink[] = allHeaderNavLinks.filter((link) => !link.hidden);
 
 export const headerCta: NavLink = { label: "Join early access", href: "/#early-access" };
 
@@ -424,10 +440,15 @@ export interface SocialLink {
   label: string;
   href: string;
   icon: Icon;
+  /** Kept in the data but not shown (e.g. until the real profile exists). */
+  hidden?: boolean;
 }
 
 // TODO: replace with real social/contact links before launch.
-export const socialLinks: SocialLink[] = [
-  { label: "Instagram", href: "https://instagram.com", icon: Instagram },
+const allSocialLinks: SocialLink[] = [
+  // Hidden until the real brand profile URL replaces this placeholder.
+  { label: "Instagram", href: "https://instagram.com", icon: Instagram, hidden: true },
   { label: "Email", href: "mailto:hello@thebetterdate.co", icon: Mail },
 ];
+
+export const socialLinks: SocialLink[] = allSocialLinks.filter((link) => !link.hidden);

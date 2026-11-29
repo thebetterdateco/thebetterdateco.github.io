@@ -15,6 +15,9 @@ const config: Config = {
         "ink-muted": "#6C6D73", // --text-muted
         accent: "#E76B50", // --brand
         "accent-dark": "#D85C43", // --brand-hover
+        // Deeper coral for white button text and small coral text (WCAG AA 4.5:1).
+        "accent-strong": "#BE4F33",
+        "accent-strong-dark": "#A6432B",
         "accent-soft": "#FBE9E4", // --brand-soft
         "accent-subtle": "#FFF5F2", // --brand-subtle
         line: "#E7E0DB", // --border

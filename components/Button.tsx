@@ -23,7 +23,8 @@ const sizeStyles: Record<ButtonSize, string> = {
 };
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: "border border-accent bg-accent text-white hover:-translate-y-px hover:border-accent-dark hover:bg-accent-dark",
+  primary:
+    "border border-accent-strong bg-accent-strong text-white hover:-translate-y-px hover:border-accent-strong-dark hover:bg-accent-strong-dark",
   secondary: "border border-ink/20 text-ink hover:border-ink hover:bg-ink/5",
   link: "text-accent hover:text-accent-dark",
 };

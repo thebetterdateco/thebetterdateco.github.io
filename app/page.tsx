@@ -17,6 +17,8 @@ import {
   homepageFaqs,
   howItWorksSteps,
   packageChecklist,
+  showContentsImage,
+  showExperienceTeasers,
 } from "@/lib/content";
 
 // Minimal, factual structured data (no products, prices or locations).
@@ -64,16 +66,22 @@ export default function Home() {
               Join early access
             </Button>
           </div>
-          <div className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-[8px] dt:max-w-none dt:min-h-[470px]">
-            <Image
-              src={asset("/images/hero-package.png")}
-              alt="The Better Date Co package: a kraft envelope printed with the logo, a note card reading 'Let's do something better tonight', and three sealed date-stage envelopes, styled next to a eucalyptus plant"
-              fill
-              priority
-              sizes="(min-width: 820px) 55vw, 90vw"
-              className="object-cover"
-            />
-          </div>
+          <figure className="mx-auto w-full min-w-0 max-w-md dt:max-w-none">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[8px] dt:min-h-[470px]">
+              <Image
+                src={asset("/images/hero-product.webp")}
+                alt="Illustrative presentation of a The Better Date Co date experience: an open cream envelope with a coral lining reading 'Everything you need for an unforgettable date. Open when you're ready.', holding 'The Journey' guide, a 'Stage 01' envelope, navy and green envelopes and 'Talk Cards'. Beside it, a card reading 'Let's do something better tonight', three sealed envelopes in coral, kraft and navy, and a vase of eucalyptus."
+                fill
+                priority
+                sizes="(min-width: 820px) 55vw, 90vw"
+                className="object-cover"
+              />
+            </div>
+            {/* Final packaging and presentation are still in development. */}
+            <figcaption className="mt-2 text-right text-[11px] leading-snug text-ink-muted">
+              Illustrative product imagery
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -103,7 +111,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Featured experiences */}
+      {/* 4. Featured experiences (temporarily hidden: see showExperienceTeasers in lib/content.ts) */}
+      {showExperienceTeasers ? (
       <section aria-labelledby="featured-experiences-heading" id="featured-experiences" className="bg-paper-dim">
         <div className="mx-auto max-w-content px-5 py-[72px] sm:px-8 dt:px-12 dt:py-[104px]">
           <SectionHeading
@@ -126,10 +135,17 @@ export default function Home() {
           </div>
         </div>
       </section>
+      ) : null}
 
       {/* 5. What arrives in the package */}
       <section aria-labelledby="whats-inside-heading" id="whats-inside">
-        <div className="mx-auto grid max-w-content gap-10 px-5 py-[72px] sm:px-8 dt:grid-cols-[1.05fr_0.95fr] dt:items-center dt:gap-16 dt:px-12 dt:py-[104px]">
+        <div
+          className={`mx-auto grid max-w-content gap-10 px-5 py-[72px] sm:px-8 dt:items-center dt:gap-16 dt:px-12 dt:py-[104px] ${
+            showContentsImage ? "dt:grid-cols-[1.05fr_0.95fr]" : ""
+          }`}
+        >
+          {/* Product contents photo (temporarily hidden: see showContentsImage in lib/content.ts) */}
+          {showContentsImage ? (
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[8px]">
             <Image
               src={asset("/images/package-flat-lay.png")}
@@ -139,11 +155,15 @@ export default function Home() {
               className="object-cover"
             />
           </div>
-          <div>
-            <h2 id="whats-inside-heading" className="font-display text-heading-mobile text-ink dt:text-heading">
+          ) : null}
+          <div className={showContentsImage ? "" : "mx-auto max-w-[560px]"}>
+            <h2
+              id="whats-inside-heading"
+              className={`font-display text-heading-mobile text-ink dt:text-heading ${showContentsImage ? "" : "text-center"}`}
+            >
               Everything thoughtfully prepared.
             </h2>
-            <ul className="mt-6 space-y-[14px]">
+            <ul className={`mt-6 space-y-[14px] ${showContentsImage ? "" : "mx-auto w-fit"}`}>
               {packageChecklist.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-body text-ink">
                   <Check aria-hidden="true" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent" strokeWidth={2} />
@@ -151,7 +171,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-body text-ink-soft">
+            <p className={`mt-6 text-body text-ink-soft ${showContentsImage ? "" : "text-center"}`}>
               You&apos;ll know what to expect before your date, without spoiling the surprises.
             </p>
           </div>
