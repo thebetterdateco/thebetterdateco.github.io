@@ -2,10 +2,10 @@
 
 ## Where things stand (29 Nov 2026)
 
-- **Branch:** `pre-launch-website` (backed up on GitHub). `main` is untouched.
-- **Live site:** unchanged. thebetterdate.co still shows the previous commercial homepage until this branch is merged into `main`, because a push to `main` deploys automatically.
-- **Approach:** changes are made one section at a time, preserving the existing design, with each step approved before moving on.
-- **Next:** publication. Set GitHub Pages Source = GitHub Actions, merge `pre-launch-website` into `main`, then run the publication-day checks in `PUBLICATION-CHECKLIST.md`.
+- **Live:** the pre-launch website was published on https://thebetterdate.co/ on 29 Nov 2026 (`main` at `ac3e7f0`, deployed by `.github/workflows/deploy.yml`; GitHub Pages Source = GitHub Actions). HTTPS, the custom domain and the trybetterdate.com redirects work.
+- **Branches:** `main` and `pre-launch-website` point to the same commit. Pushes to `main` deploy automatically.
+- **Approach:** changes are made one at a time, preserving the existing design, with each step approved before moving on.
+- **Next:** the owner's genuine signup test on the live site and the test subscriber decision; then, from 30 Nov, the hero cropping refinement at small laptop widths and the post-launch list in `PUBLICATION-CHECKLIST.md`.
 
 ## Completed 29 Nov 2026 (publication preparation)
 
@@ -65,11 +65,11 @@
 
 See [PUBLICATION-CHECKLIST.md](PUBLICATION-CHECKLIST.md):
 
-- **Blocking:** set GitHub Pages Source = GitHub Actions before merging.
-- **Publication day:** live verification, a live signup check, and the test subscriber decision.
+- **Publication day:** the owner's live signup check and the test subscriber decision.
+- **Tomorrow (30 Nov):** hero image cropping between about 820px and 1100px wide.
 - **Post-launch:** contents imagery and layout, experience teasers (content, images, restore), dedicated sharing image, favicon, Instagram, CTA headline wrapping, image optimisation, welcome email, email tracking review, unsubscribe verification, subscriber quality, data protection and retention review, registered office update, Search Console, and future GA4 with consent.
 
 ## Resume here
 
-1. Check out `pre-launch-website` (or `main` once merged).
-2. Work through the post-launch list in `PUBLICATION-CHECKLIST.md`, one change at a time.
+1. Work on a branch (e.g. `pre-launch-website`) and merge into `main` only when a change is approved, since pushing to `main` deploys the live site.
+2. Start with the hero cropping refinement, then the post-launch list in `PUBLICATION-CHECKLIST.md`, one change at a time.
