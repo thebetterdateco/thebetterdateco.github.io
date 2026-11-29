@@ -4,7 +4,7 @@ Pre-launch website for thebetterdate.co. Last updated 29 Nov 2026 (publication d
 
 ## Before merging into `main` (blocking)
 
-- [ ] **GitHub Pages source.** In GitHub → Settings → Pages, set **Source = GitHub Actions**. On the last deployment (27 Nov), GitHub's built-in "pages build and deployment" (a Jekyll build of the repository source) ran alongside our `deploy.yml` workflow. Both deploy on every push to `main`, so the live site depends on which finishes last. Requires the repository owner's GitHub access.
+- [x] **GitHub Pages source.** Set to **GitHub Actions** by the repository owner (29 Nov 2026). Previously GitHub's built-in Jekyll "pages build and deployment" also ran on every push to `main`, alongside our `deploy.yml` workflow.
 
 ## Publication day (after merging)
 
@@ -27,6 +27,7 @@ Pre-launch website for thebetterdate.co. Last updated 29 Nov 2026 (publication d
 
 Content and imagery:
 
+- [ ] **Hero image cropping at small laptop widths (next, 30 Nov 2026).** Between about 820px and 1100px wide the hero image is cropped by its 470px minimum height (21% of the width at 1024px, 36% at 860px), cutting the coral envelope and vase edges. Refine the layout for this range without changing desktop (≥1280px), tablet or mobile.
 - [ ] Accurate product contents imagery.
 - [ ] Restore the product contents image layout (`showContentsImage` in `lib/content.ts`; add the image at `public/images/package-flat-lay.png` or update the path in `app/page.tsx`).
 - [ ] Finalise experience teaser titles, descriptions and durations (`experienceTeasers` in `lib/content.ts`; "~2 hours" is a placeholder).
