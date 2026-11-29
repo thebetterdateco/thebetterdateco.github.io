@@ -5,7 +5,8 @@
 - **Live:** the pre-launch website was published on https://thebetterdate.co/ on 29 Nov 2026 (`main` at `ac3e7f0`, deployed by `.github/workflows/deploy.yml`; GitHub Pages Source = GitHub Actions). HTTPS, the custom domain and the trybetterdate.com redirects work.
 - **Branches:** `main` and `pre-launch-website` point to the same commit. Pushes to `main` deploy automatically.
 - **Approach:** changes are made one at a time, preserving the existing design, with each step approved before moving on.
-- **Next:** the owner's genuine signup test on the live site and the test subscriber decision; then, from 30 Nov, the hero cropping refinement at small laptop widths and the post-launch list in `PUBLICATION-CHECKLIST.md`.
+- **Live signup test passed** (29 Nov 2026): Active, Early Access group, source "Website"; no cookies or browser storage.
+- **Next:** the test subscriber decision; then, from 30 Nov, the hero cropping refinement at small laptop widths and the post-launch list in `PUBLICATION-CHECKLIST.md`.
 
 ## Completed 29 Nov 2026 (publication preparation)
 
@@ -65,7 +66,7 @@
 
 See [PUBLICATION-CHECKLIST.md](PUBLICATION-CHECKLIST.md):
 
-- **Publication day:** the owner's live signup check and the test subscriber decision.
+- **Publication day:** the test subscriber decision (live signup check passed).
 - **Tomorrow (30 Nov):** hero image cropping between about 820px and 1100px wide.
 - **Post-launch:** contents imagery and layout, experience teasers (content, images, restore), dedicated sharing image, favicon, Instagram, CTA headline wrapping, image optimisation, welcome email, email tracking review, unsubscribe verification, subscriber quality, data protection and retention review, registered office update, Search Console, and future GA4 with consent.
 

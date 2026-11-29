@@ -10,7 +10,7 @@ Pre-launch website for thebetterdate.co. Published 29 Nov 2026. Last updated 29 
 
 - [x] **Deployment.** `pre-launch-website` merged into `main` (fast-forward to `ac3e7f0`) and deployed 29 Nov 2026 by `deploy.yml` (success; the Jekyll build no longer runs).
 - [x] **Live verification (29 Nov 2026).** https://thebetterdate.co/ serves the new site with a valid HTTPS certificate; http, www and trybetterdate.com (incl. www) redirect with 301 to https://thebetterdate.co/. Checked on desktop and mobile: all sections, hero image and caption, navigation and anchors, mobile menu, Privacy Policy, company disclosure, 404 for old URLs, sitemap (home + privacy), robots.txt and sharing image; no broken images, console errors or horizontal overflow. The live form loads MailerLite on interaction, validates, and creates no `ml_guid`, cookies or browser storage.
-- [ ] **Live signup check.** Make one signup on thebetterdate.co and confirm the success message, the MailerLite record, and that no `ml_guid` or cookies are created.
+- [x] **Live signup check (29 Nov 2026).** Genuine signup on thebetterdate.co by the owner: success message shown after MailerLite confirmed; no `ml_guid`, cookies, browser storage or tracking requests; MailerLite record Active, Early Access group, source "Website".
 - [ ] **Test subscriber.** Decide whether to remove the test address from the Early Access group (or delete it) in MailerLite.
 
 ## Done for publication (29 Nov 2026)
