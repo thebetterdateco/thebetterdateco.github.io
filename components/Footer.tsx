@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { headerNavLinks, policyLinks, socialLinks } from "@/lib/content";
 import { Logo } from "@/components/Logo";
+import { company } from "@/lib/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -57,6 +58,11 @@ export function Footer() {
             ))}
           </ul>
         </div>
+
+        <p className="mt-4 text-center text-[13px] leading-relaxed text-ink-muted dt:text-left">
+          {company.legalName}. Registered in {company.registeredIn}, company number {company.companyNumber}. Registered
+          office: {company.registeredOffice}.
+        </p>
       </div>
     </footer>
   );

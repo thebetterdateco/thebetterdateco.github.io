@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { asset } from "@/lib/asset";
 import { Check } from "lucide-react";
-import Link from "next/link";
-import { Button, primaryButtonClassName } from "@/components/Button";
+import { Button } from "@/components/Button";
+import { EarlyAccessForm } from "@/components/EarlyAccessForm";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HowItWorksStep } from "@/components/HowItWorksStep";
 import { MoodCard } from "@/components/MoodCard";
@@ -178,42 +178,7 @@ export default function Home() {
             <p>Join our early access list and be among the first to experience what&apos;s coming.</p>
           </div>
 
-          {/* Layout preview only: deliberately not a <form>, and the button does
-              nothing, so no data is submitted or collected. The working
-              MailerLite signup replaces this in a later iteration. */}
-          <div className="mx-auto mt-8 max-w-[520px]">
-            <div className="flex flex-col gap-3 dt:flex-row">
-              <label htmlFor="early-access-email" className="sr-only">
-                Email address
-              </label>
-              <input
-                id="early-access-email"
-                type="email"
-                autoComplete="email"
-                placeholder="Your email address"
-                className="min-h-[48px] w-full rounded-[5px] border border-line bg-surface px-4 text-body text-ink placeholder:text-ink-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dt:flex-1"
-              />
-              <button type="button" className={`${primaryButtonClassName} shrink-0`} data-analytics-id="early_access_join">
-                Join early access
-              </button>
-            </div>
-            <div className="mt-4 flex items-start justify-center gap-2.5 text-left">
-              <input
-                id="early-access-consent"
-                type="checkbox"
-                className="mt-[3px] h-4 w-4 shrink-0 accent-accent"
-              />
-              <label htmlFor="early-access-consent" className="text-small text-ink-soft">
-                I&apos;d like to receive launch news and early access opportunities by email from The Better Date Co.
-              </label>
-            </div>
-            <p className="mt-3 text-small text-ink-muted">
-              Unsubscribe anytime.{" "}
-              <Link href="/privacy" className="underline underline-offset-2 transition-colors hover:text-ink">
-                Privacy Policy
-              </Link>
-            </p>
-          </div>
+          <EarlyAccessForm />
         </div>
       </section>
     </>

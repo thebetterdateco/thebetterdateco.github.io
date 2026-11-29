@@ -2,6 +2,19 @@ export const siteUrl = "https://thebetterdate.co";
 export const siteName = "The Better Date Co";
 export const contactEmail = "hello@thebetterdate.co";
 
+/**
+ * Registered company details, used by the footer disclosure and the Privacy
+ * Policy. Update them here (e.g. when the registered office changes) and both
+ * places stay consistent.
+ */
+export const company = {
+  legalName: "Better Date Limited",
+  registeredIn: "Scotland",
+  companyNumber: "907982",
+  registeredOffice: "76 Tweedsmuir Drive, Edinburgh, Scotland, EH16 4XT",
+  privacyEmail: "privacy@thebetterdate.co",
+};
+
 // Search results (title tag + meta description).
 export const seo = {
   title: "The Better Date Co | At-Home Date Experiences for Couples",
